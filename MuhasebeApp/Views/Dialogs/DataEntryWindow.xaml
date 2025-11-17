@@ -1,0 +1,256 @@
+<Window x:Class="MuhasebeApp.Views.Dialogs.DataEntryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Veri Girişi" 
+        Height="600" Width="800"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1976D2" Padding="20,15">
+            <StackPanel>
+                <TextBlock Text="{Binding AccountName}" 
+                          Foreground="White" 
+                          FontSize="20" 
+                          FontWeight="Bold"/>
+                <TextBlock Text="{Binding AccountCode, StringFormat='Hesap Kodu: {0}'}" 
+                          Foreground="White" 
+                          FontSize="14"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Entry Form -->
+            <materialDesign:Card Grid.Row="0" Padding="20" Margin="0,0,0,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Date -->
+                    <DatePicker x:Name="dpEntryDate" 
+                               Grid.Column="0" Grid.Row="0"
+                               materialDesign:HintAssist.Hint="Tarih"
+                               Style="{StaticResource MaterialDesignFloatingHintDatePicker}"
+                               Margin="5"/>
+
+                    <!-- Document Number -->
+                    <TextBox x:Name="txtDocumentNumber" 
+                            Grid.Column="1" Grid.Row="0"
+                            materialDesign:HintAssist.Hint="Belge No"
+                            Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                            Margin="5"/>
+
+                    <!-- Entry Type -->
+                    <ComboBox x:Name="cmbEntryType" 
+                             Grid.Column="2" Grid.Row="0"
+                             materialDesign:HintAssist.Hint="İşlem Tipi"
+                             Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                             Margin="5">
+                        <ComboBoxItem>Normal</ComboBoxItem>
+                        <ComboBoxItem>Açılış</ComboBoxItem>
+                        <ComboBoxItem>Kapanış</ComboBoxItem>
+                        <ComboBoxItem>Düzeltme</ComboBoxItem>
+                        <ComboBoxItem>Virman</ComboBoxItem>
+                    </ComboBox>
+
+                    <!-- Description -->
+                    <TextBox x:Name="txtDescription" 
+                            Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="1"
+                            materialDesign:HintAssist.Hint="Açıklama"
+                            Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                            TextWrapping="Wrap"
+                            AcceptsReturn="True"
+                            Height="60"
+                            Margin="5"/>
+
+                    <!-- Debit Amount -->
+                    <TextBox x:Name="txtDebitAmount" 
+                            Grid.Column="0" Grid.Row="2"
+                            materialDesign:HintAssist.Hint="Borç Tutarı"
+                            Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                            Margin="5"
+                            PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+
+                    <!-- Credit Amount -->
+                    <TextBox x:Name="txtCreditAmount" 
+                            Grid.Column="1" Grid.Row="2"
+                            materialDesign:HintAssist.Hint="Alacak Tutarı"
+                            Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                            Margin="5"
+                            PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+
+                    <!-- Balance -->
+                    <TextBlock Grid.Column="2" Grid.Row="2"
+                              VerticalAlignment="Center"
+                              Margin="5">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="Bakiye: {0:N2} TL">
+                                <Binding Path="Balance"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+
+                    <!-- Add Button -->
+                    <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="3"
+                           Style="{StaticResource MaterialDesignRaisedButton}"
+                           materialDesign:ButtonAssist.CornerRadius="5"
+                           HorizontalAlignment="Right"
+                           Margin="5,15,5,5"
+                           Width="150"
+                           Click="SaveButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ContentSave" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBlock Text="KAYDET" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </materialDesign:Card>
+
+            <!-- Data Grid -->
+            <materialDesign:Card Grid.Row="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Grid Header -->
+                    <Border Grid.Row="0" Background="#F5F5F5" Padding="10">
+                        <TextBlock Text="Hesap Hareketleri" FontWeight="Bold" FontSize="16"/>
+                    </Border>
+
+                    <!-- DataGrid -->
+                    <DataGrid x:Name="dgEntries" 
+                             Grid.Row="1"
+                             AutoGenerateColumns="False"
+                             CanUserAddRows="False"
+                             CanUserDeleteRows="False"
+                             SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tarih" 
+                                              Binding="{Binding EntryDate, StringFormat=\{0:dd.MM.yyyy\}}" 
+                                              Width="100"/>
+                            <DataGridTextColumn Header="Belge No" 
+                                              Binding="{Binding DocumentNumber}" 
+                                              Width="100"/>
+                            <DataGridTextColumn Header="Açıklama" 
+                                              Binding="{Binding Description}" 
+                                              Width="*"/>
+                            <DataGridTextColumn Header="Borç" 
+                                              Binding="{Binding DebitAmount, StringFormat=\{0:N2\}}" 
+                                              Width="120">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextAlignment" Value="Right"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Alacak" 
+                                              Binding="{Binding CreditAmount, StringFormat=\{0:N2\}}" 
+                                              Width="120">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextAlignment" Value="Right"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTemplateColumn Header="İşlemler" Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Style="{StaticResource MaterialDesignFlatButton}" 
+                                                   ToolTip="Düzenle"
+                                                   Click="EditButton_Click"
+                                                   Tag="{Binding Id}">
+                                                <materialDesign:PackIcon Kind="Pencil" Width="16" Height="16"/>
+                                            </Button>
+                                            <Button Style="{StaticResource MaterialDesignFlatButton}" 
+                                                   ToolTip="Sil"
+                                                   Click="DeleteButton_Click"
+                                                   Tag="{Binding Id}">
+                                                <materialDesign:PackIcon Kind="Delete" Width="16" Height="16" Foreground="Red"/>
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Grid Footer -->
+                    <Border Grid.Row="2" Background="#F5F5F5" Padding="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <TextBlock Grid.Column="0" Text="TOPLAM:" FontWeight="Bold" HorizontalAlignment="Right" Margin="0,0,20,0"/>
+                            <TextBlock Grid.Column="1" Text="{Binding TotalDebit, StringFormat='{}{0:N2} TL'}" FontWeight="Bold" Width="120" TextAlignment="Right"/>
+                            <TextBlock Grid.Column="2" Text="{Binding TotalCredit, StringFormat='{}{0:N2} TL'}" FontWeight="Bold" Width="120" TextAlignment="Right" Margin="10,0"/>
+                            <TextBlock Grid.Column="3" Text="{Binding NetBalance, StringFormat='Bakiye: {0:N2} TL'}" FontWeight="Bold" Width="150" TextAlignment="Right"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </materialDesign:Card>
+        </Grid>
+
+        <!-- Footer Buttons -->
+        <Border Grid.Row="2" Background="#F5F5F5" Padding="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                       Margin="5,0"
+                       Width="120"
+                       Click="ExportButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="MicrosoftExcel" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBlock Text="Excel'e Aktar" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                       Margin="5,0"
+                       Width="100"
+                       Click="PrintButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Printer" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBlock Text="Yazdır" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Content="Kapat" 
+                       Style="{StaticResource MaterialDesignFlatButton}"
+                       Margin="5,0"
+                       Width="100"
+                       Click="CloseButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,33 @@
+# .NET Build outputs
+bin/
+obj/
+*.db
+*.sqlite
+
+# IDE and Editor files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userprefs
+*.swp
+
+# Temporary files
+*.tmp
+*.temp
+dotnet-install.ps1
+
+# Claude specific
+.claude/
+
+# Logs
+*.log
+
+# OS specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup files
+*.bak
+*.backup

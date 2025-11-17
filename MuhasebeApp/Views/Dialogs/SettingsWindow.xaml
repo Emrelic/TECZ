@@ -1,0 +1,392 @@
+<Window x:Class="MuhasebeApp.Views.Dialogs.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Ayarlar" 
+        Height="700" Width="1000"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Menu -->
+        <Border Grid.Column="0" Background="#F5F5F5" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0">
+            <StackPanel>
+                <TextBlock Text="AYARLAR" 
+                          FontSize="18" 
+                          FontWeight="Bold"
+                          Margin="20,20,20,10"/>
+                
+                <RadioButton x:Name="rbGeneral"
+                            Content="Genel Ayarlar"
+                            Style="{StaticResource MaterialDesignTabRadioButton}"
+                            IsChecked="True"
+                            Margin="10,5"
+                            Checked="MenuItem_Checked"/>
+                
+                <RadioButton x:Name="rbUsers"
+                            Content="Kullanıcı Yönetimi"
+                            Style="{StaticResource MaterialDesignTabRadioButton}"
+                            Margin="10,5"
+                            Checked="MenuItem_Checked"/>
+                
+                <RadioButton x:Name="rbAccounts"
+                            Content="Hesap Ayarları"
+                            Style="{StaticResource MaterialDesignTabRadioButton}"
+                            Margin="10,5"
+                            Checked="MenuItem_Checked"/>
+                
+                <RadioButton x:Name="rbPermissions"
+                            Content="Yetkilendirme"
+                            Style="{StaticResource MaterialDesignTabRadioButton}"
+                            Margin="10,5"
+                            Checked="MenuItem_Checked"/>
+                
+                <RadioButton x:Name="rbDatabase"
+                            Content="Veritabanı"
+                            Style="{StaticResource MaterialDesignTabRadioButton}"
+                            Margin="10,5"
+                            Checked="MenuItem_Checked"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content Area -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <Grid x:Name="contentGrid" Margin="20">
+                
+                <!-- General Settings Panel -->
+                <StackPanel x:Name="pnlGeneral" Visibility="Visible">
+                    <TextBlock Text="Genel Ayarlar" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                    
+                    <materialDesign:Card Padding="20" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="Şirket Bilgileri" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                            
+                            <TextBox materialDesign:HintAssist.Hint="Şirket Adı"
+                                    Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                    Text="Eczane Muhasebe Sistemi"
+                                    Margin="0,5"/>
+                            
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <TextBox Grid.Column="0"
+                                        materialDesign:HintAssist.Hint="Vergi Dairesi"
+                                        Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                        Margin="0,0,5,0"/>
+                                
+                                <TextBox Grid.Column="1"
+                                        materialDesign:HintAssist.Hint="Vergi No"
+                                        Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                        Margin="5,0,0,0"/>
+                            </Grid>
+                        </StackPanel>
+                    </materialDesign:Card>
+
+                    <materialDesign:Card Padding="20" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="Sistem Ayarları" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                            
+                            <CheckBox Content="Misafir girişine izin ver"
+                                     IsChecked="True"
+                                     Margin="0,5"/>
+                            
+                            <CheckBox Content="Otomatik oturum kapatma"
+                                     IsChecked="True"
+                                     Margin="0,5"/>
+                            
+                            <StackPanel Orientation="Horizontal" Margin="20,5,0,5">
+                                <TextBlock Text="Oturum zaman aşımı:" VerticalAlignment="Center"/>
+                                <TextBox Text="30" 
+                                        Width="50" 
+                                        Margin="10,0"
+                                        TextAlignment="Center"/>
+                                <TextBlock Text="dakika" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            
+                            <CheckBox Content="Güncellemeleri otomatik kontrol et"
+                                     IsChecked="True"
+                                     Margin="0,5"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+                </StackPanel>
+
+                <!-- Users Management Panel -->
+                <StackPanel x:Name="pnlUsers" Visibility="Collapsed">
+                    <TextBlock Text="Kullanıcı Yönetimi" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                    
+                    <materialDesign:Card Padding="20">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            
+                            <!-- Add User Button -->
+                            <Button Grid.Row="0"
+                                   Style="{StaticResource MaterialDesignRaisedButton}"
+                                   HorizontalAlignment="Left"
+                                   Margin="0,0,0,15"
+                                   Click="AddUserButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="AccountPlus" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Yeni Kullanıcı Ekle" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            
+                            <!-- Users DataGrid -->
+                            <DataGrid x:Name="dgUsers" 
+                                     Grid.Row="1"
+                                     Height="400"
+                                     AutoGenerateColumns="False"
+                                     CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Kullanıcı Adı" 
+                                                      Binding="{Binding Username}" 
+                                                      Width="150"/>
+                                    <DataGridTextColumn Header="Ad Soyad" 
+                                                      Binding="{Binding FullName}" 
+                                                      Width="200"/>
+                                    <DataGridCheckBoxColumn Header="Yönetici" 
+                                                           Binding="{Binding IsAdmin}" 
+                                                           Width="80"/>
+                                    <DataGridCheckBoxColumn Header="Aktif" 
+                                                           Binding="{Binding IsActive}" 
+                                                           Width="60"/>
+                                    <DataGridTextColumn Header="Son Giriş" 
+                                                      Binding="{Binding LastLoginDate, StringFormat=\{0:dd.MM.yyyy HH:mm\}}" 
+                                                      Width="150"/>
+                                    <DataGridTemplateColumn Header="İşlemler" Width="150">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button Style="{StaticResource MaterialDesignFlatButton}"
+                                                           ToolTip="Düzenle"
+                                                           Click="EditUserButton_Click"
+                                                           Tag="{Binding Id}">
+                                                        <materialDesign:PackIcon Kind="Pencil"/>
+                                                    </Button>
+                                                    <Button Style="{StaticResource MaterialDesignFlatButton}"
+                                                           ToolTip="Şifre Sıfırla"
+                                                           Click="ResetPasswordButton_Click"
+                                                           Tag="{Binding Id}">
+                                                        <materialDesign:PackIcon Kind="Key"/>
+                                                    </Button>
+                                                    <Button Style="{StaticResource MaterialDesignFlatButton}"
+                                                           ToolTip="Sil"
+                                                           Click="DeleteUserButton_Click"
+                                                           Tag="{Binding Id}">
+                                                        <materialDesign:PackIcon Kind="Delete" Foreground="Red"/>
+                                                    </Button>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </materialDesign:Card>
+                </StackPanel>
+
+                <!-- Accounts Settings Panel -->
+                <StackPanel x:Name="pnlAccounts" Visibility="Collapsed">
+                    <TextBlock Text="Hesap Ayarları" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                    
+                    <materialDesign:Card Padding="20">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            
+                            <TextBlock Grid.Row="0" 
+                                      Text="Kullanılacak Bilanço Maddeleri" 
+                                      FontSize="16" 
+                                      FontWeight="Bold" 
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Accounts TreeView or DataGrid -->
+                            <DataGrid x:Name="dgAccounts" 
+                                     Grid.Row="1"
+                                     Height="450"
+                                     AutoGenerateColumns="False"
+                                     CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Kod" 
+                                                      Binding="{Binding Code}" 
+                                                      Width="80"/>
+                                    <DataGridTextColumn Header="Hesap Adı" 
+                                                      Binding="{Binding Name}" 
+                                                      Width="*"/>
+                                    <DataGridCheckBoxColumn Header="Aktif" 
+                                                           Binding="{Binding IsActive}" 
+                                                           Width="60"/>
+                                    <DataGridCheckBoxColumn Header="Görünür" 
+                                                           Binding="{Binding IsVisible}" 
+                                                           Width="80"/>
+                                    <DataGridCheckBoxColumn Header="Şifre Gerektir" 
+                                                           Binding="{Binding RequiresAuthentication}" 
+                                                           Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </materialDesign:Card>
+                </StackPanel>
+
+                <!-- Permissions Panel -->
+                <StackPanel x:Name="pnlPermissions" Visibility="Collapsed">
+                    <TextBlock Text="Yetkilendirme Ayarları" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                    
+                    <materialDesign:Card Padding="20">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            
+                            <!-- User Selection -->
+                            <ComboBox Grid.Row="0"
+                                     x:Name="cmbPermissionUser"
+                                     materialDesign:HintAssist.Hint="Kullanıcı Seçin"
+                                     Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                                     Width="300"
+                                     HorizontalAlignment="Left"
+                                     Margin="0,0,0,20"
+                                     SelectionChanged="PermissionUser_SelectionChanged"/>
+                            
+                            <TextBlock Grid.Row="1" 
+                                      Text="Hesap Yetkileri" 
+                                      FontSize="16" 
+                                      FontWeight="Bold" 
+                                      Margin="0,0,0,10"/>
+                            
+                            <!-- Permissions DataGrid -->
+                            <DataGrid x:Name="dgPermissions" 
+                                     Grid.Row="2"
+                                     Height="400"
+                                     AutoGenerateColumns="False"
+                                     CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Hesap Kodu" 
+                                                      Binding="{Binding AccountCode}" 
+                                                      Width="100"/>
+                                    <DataGridTextColumn Header="Hesap Adı" 
+                                                      Binding="{Binding AccountName}" 
+                                                      Width="*"/>
+                                    <DataGridCheckBoxColumn Header="Görüntüleme" 
+                                                           Binding="{Binding CanView}" 
+                                                           Width="100"/>
+                                    <DataGridCheckBoxColumn Header="Ekleme" 
+                                                           Binding="{Binding CanCreate}" 
+                                                           Width="80"/>
+                                    <DataGridCheckBoxColumn Header="Düzenleme" 
+                                                           Binding="{Binding CanEdit}" 
+                                                           Width="90"/>
+                                    <DataGridCheckBoxColumn Header="Silme" 
+                                                           Binding="{Binding CanDelete}" 
+                                                           Width="80"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </materialDesign:Card>
+                </StackPanel>
+
+                <!-- Database Panel -->
+                <StackPanel x:Name="pnlDatabase" Visibility="Collapsed">
+                    <TextBlock Text="Veritabanı Ayarları" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                    
+                    <materialDesign:Card Padding="20" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="Bağlantı Ayarları" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                            
+                            <TextBox materialDesign:HintAssist.Hint="Sunucu Adresi"
+                                    Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                    Text="localhost"
+                                    Margin="0,5"/>
+                            
+                            <TextBox materialDesign:HintAssist.Hint="Veritabanı Adı"
+                                    Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                    Text="MuhasebeDB"
+                                    Margin="0,5"/>
+                            
+                            <TextBox materialDesign:HintAssist.Hint="Kullanıcı Adı"
+                                    Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                    Text="postgres"
+                                    Margin="0,5"/>
+                            
+                            <PasswordBox materialDesign:HintAssist.Hint="Şifre"
+                                        Style="{StaticResource MaterialDesignFloatingHintPasswordBox}"
+                                        Margin="0,5"/>
+                            
+                            <Button Content="Bağlantıyı Test Et"
+                                   Style="{StaticResource MaterialDesignOutlinedButton}"
+                                   HorizontalAlignment="Left"
+                                   Margin="0,15,0,0"
+                                   Width="150"
+                                   Click="TestConnectionButton_Click"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+
+                    <materialDesign:Card Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="Yedekleme ve Geri Yükleme" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                            
+                            <Button Style="{StaticResource MaterialDesignRaisedButton}"
+                                   HorizontalAlignment="Left"
+                                   Margin="0,5"
+                                   Width="180"
+                                   Click="BackupButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="DatabaseExport" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Veritabanını Yedekle" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            
+                            <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                                   HorizontalAlignment="Left"
+                                   Margin="0,5"
+                                   Width="180"
+                                   Click="RestoreButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="DatabaseImport" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Yedekten Geri Yükle" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </materialDesign:Card>
+                </StackPanel>
+                
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Save/Cancel Buttons -->
+        <Border Grid.Column="1" 
+               VerticalAlignment="Bottom" 
+               HorizontalAlignment="Right"
+               Margin="20">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Kaydet"
+                       Style="{StaticResource MaterialDesignRaisedButton}"
+                       Width="100"
+                       Margin="5"
+                       Click="SaveButton_Click"/>
+                <Button Content="İptal"
+                       Style="{StaticResource MaterialDesignFlatButton}"
+                       Width="100"
+                       Margin="5"
+                       Click="CancelButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
